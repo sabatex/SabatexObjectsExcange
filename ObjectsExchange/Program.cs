@@ -14,6 +14,7 @@ using Sabatex.Core.RadzenBlazor;
 using Sabatex.ObjectsExchange.Models;
 using Sabatex.RadzenBlazor;
 using Sabatex.RadzenBlazor.Server;
+using System.Reflection;
 
 
 
@@ -46,24 +47,25 @@ using Sabatex.RadzenBlazor.Server;
         
         builder.Services.AddLocalization(options => { options.ResourcesPath = "Resources"; });
         builder.Services.AddControllers();
-        builder.Services.AddSabatexRadzenBlazor();
         builder.Services.Configure<ForwardedHeadersOptions>(options =>
         {
             options.ForwardedHeaders =
                 ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
         });
 
+
+        builder.Services.AddSabatexRadzenBlazor();
+        builder.Services.AddSabatexRadzenBlazorServer();
+
+
+
         builder.Services.AddScoped<AuthenticationStateProvider, PersistingServerAuthenticationStateProvider>();
         builder.Services.AddSingleton<Sabatex.Core.Identity.IEmailSender<ApplicationUser>, IdentityEmailSender>();
         builder.Services.AddScoped<ISabatexRadzenBlazorDataAdapter, ServerDataAdapter>();
         builder.Services.AddScoped<IIdentityAdapter, IdentityAdapterServer>();
-        //Sabatex.Blazor.Globalization.AddCulture("uk");
-        //builder.Services.AddScoped<ApplicationUserAccessor>();
-        //builder.Services.AddScoped<IdentityRedirectManager>();
-        //builder.Services.AddScoped<ClientManager>();
-        //builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));
-        //.AddIdentityCookies();
-        //
+
+
+
 
         var app = builder.Build();
 
@@ -98,8 +100,14 @@ using Sabatex.RadzenBlazor.Server;
             .AddSupportedUICultures(new[] { "en-US", "uk-UA" })
             .SetDefaultCulture("uk-UA")
         );
+        var additionalAssemblies = new Assembly[] {
+                typeof(Sabatex.RadzenBlazor._Imports).Assembly,
+                typeof(Sabatex.RadzenBlazor.Server.ApplicationUser).Assembly,
+                typeof(ObjectsExchange.Client._Imports).Assembly,
+        };
+app.UseSabatexServerBlazor(additionalAssemblies);
 
-        app.MapRazorComponents<App>()
+app.MapRazorComponents<App>()
             .AddInteractiveWebAssemblyRenderMode()
             .AddAdditionalAssemblies(typeof(ObjectsExchange.Client._Imports).Assembly, typeof(Sabatex.RadzenBlazor._Imports).Assembly);
         app.MapAdditionalIdentityEndpoints();

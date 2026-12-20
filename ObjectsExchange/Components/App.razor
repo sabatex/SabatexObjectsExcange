@@ -1,6 +1,7 @@
-﻿@* @inject NavigationManager NavigationManager *@
+@* @inject NavigationManager NavigationManager *@
 @using System.Globalization
 @using Microsoft.AspNetCore.Localization
+@using Sabatex.RadzenBlazor.Server
 
 <!DOCTYPE html>
 <html lang="@language">
@@ -9,20 +10,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
+    <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["ObjectExchange.styles.css"]" />
-    <link rel="stylesheet" href="@Assets["_content/Radzen.Blazor/css/material-base.css"]" id="sabatex-radzenCSS" />
+    <RadzenTheme Theme="material" />
     <ImportMap />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
 
-    <HeadOutlet/>
+    <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 
 <body>
-    <Routes/>
+    <Routes @rendermode="PageRenderMode" />
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/Radzen.Blazor/Radzen.Blazor.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)"></script>
     <script src="app.js"></script>
@@ -65,28 +67,20 @@
 </html>
 
 @code {
-    // [CascadingParameter]
-    // private HttpContext HttpContext { get; set; } = default!;
-    string language = "en-US";
+     string language = "en-US";
 
-    // private IComponentRenderMode? RenderModeForPage => HttpContext.Request.Path.StartsWithSegments("/Account")
-    //     ? null
-    // : new InteractiveWebAssemblyRenderMode(prerender:false);
-    // // protected override void OnInitialized()
-    // // {
-    // //     HttpContext?.Response.Cookies.Append(
-    // //         CookieRequestCultureProvider.DefaultCookieName,
-    // //         CookieRequestCultureProvider.MakeCookieValue(
-    // //             new RequestCulture(
-    // //                 CultureInfo.GetCultureInfo("uk-UA"),//  CultureInfo.CurrentCulture,
-    // //                 CultureInfo.GetCultureInfo("uk-UA") /** CultureInfo.CurrentUICulture **/)));
-    // // }
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
 
-    // protected override async Task OnInitializedAsync()
-    // {
-    //     await base.OnInitializedAsync();
-    //     var language = HttpContext?.Request.Headers["Accept-Language"].ToString();
-    //     this.language = Sabatex.Blazor.Globalization.GetSupportedCultureByAcceptLanguage(language);
+    [Parameter] public string Lang { get; set; } = "en";
+    private bool isWASMClient;
 
-    // }
+    private IComponentRenderMode? PageRenderMode =>
+        isWASMClient ? new InteractiveWebAssemblyRenderMode(prerender: false) : null;
+   
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        isWASMClient = HttpContext.IsRouteWASMClient();
+    }
 }
