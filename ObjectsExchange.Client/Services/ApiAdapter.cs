@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
+using Sabatex.Core;
+using Sabatex.Core.RadzenBlazor;
 using Sabatex.RadzenBlazor;
 using System;
 
@@ -21,8 +23,13 @@ namespace ObjectsExchange.Client.Services
 
         }
 
+        public async Task<QueryResult<TItem>> GetAsync<TItem, TKey>(QueryParams queryParams) where TItem : class, IEntityBase<TKey>
+        {
+            return await base.GetAsync<TItem, TKey>(queryParams);
+        }
 
 
 
+
+        }
     }
-}

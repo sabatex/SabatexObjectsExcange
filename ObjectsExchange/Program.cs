@@ -63,11 +63,12 @@ using System.Reflection;
         builder.Services.AddSingleton<Sabatex.Core.Identity.IEmailSender<ApplicationUser>, IdentityEmailSender>();
         builder.Services.AddScoped<ISabatexRadzenBlazorDataAdapter, ServerDataAdapter>();
         builder.Services.AddScoped<IIdentityAdapter, IdentityAdapterServer>();
+        builder.Services.AddScoped<ClientManager>();
 
 
 
 
-        var app = builder.Build();
+var app = builder.Build();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
@@ -107,9 +108,9 @@ using System.Reflection;
         };
 app.UseSabatexServerBlazor(additionalAssemblies);
 
-app.MapRazorComponents<App>()
+        app.MapRazorComponents<App>()
             .AddInteractiveWebAssemblyRenderMode()
-            .AddAdditionalAssemblies(typeof(ObjectsExchange.Client._Imports).Assembly, typeof(Sabatex.RadzenBlazor._Imports).Assembly);
+            .AddAdditionalAssemblies(additionalAssemblies);
         app.MapAdditionalIdentityEndpoints();
         app.MapControllers();
 

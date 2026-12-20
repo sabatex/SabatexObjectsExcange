@@ -21,9 +21,9 @@
     </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4"/>
     <PackageReference Include="Microsoft.AspNetCore.HeaderPropagation" Version="10.0.16"/>
-    <PackageReference Include="Sabatex.RadzenBlazor.Server" Version="10.16.0"/>
+    <PackageReference Include="Sabatex.RadzenBlazor.Server" Version="10.16.1-rc1"/>
     <ProjectReference Include="..\ObjectsExchange.Client\ObjectsExchange.Client.csproj" />
-    <PackageReference Include="Sabatex.Core" Version="10.16.0"/>
+    <PackageReference Include="Sabatex.Core" Version="10.16.1-rc1"/>
   </ItemGroup>
   <ItemGroup>
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />

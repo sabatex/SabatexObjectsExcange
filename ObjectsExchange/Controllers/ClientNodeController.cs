@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -79,6 +79,13 @@ public class ClientNodeController : BaseController<ClientNode>
 
         return q;
     }
+
+
+    public override Task<QueryResult<ClientNode>> Get([FromBody] QueryParams queryParams) 
+    {
+        return base.Get(queryParams);
+    }
+
 
     protected override async Task OnBeforeAddItemToDatabase(ClientNode item)
     {
